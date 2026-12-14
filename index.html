@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Snow Hill Missionary Baptist Church — Roseboro, NC</title>
     <meta name="description" content="Welcome to Snow Hill Missionary Baptist Church in Roseboro, North Carolina. Join us for worship, fellowship, and community.">
     <meta property="og:type" content="website">
@@ -16,2539 +16,429 @@
     <meta name="twitter:title" content="Snow Hill Missionary Baptist Church — Roseboro, NC">
     <meta name="twitter:description" content="Welcome to Snow Hill Missionary Baptist Church in Roseboro, North Carolina. Join us for worship, fellowship, and community.">
     <meta name="twitter:image" content="https://snowhillmbc.com/images/church-building.jpg">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='12' fill='%232D2667'/><rect x='47' y='18' width='6' height='64' rx='3' fill='%23C9A84C'/><rect x='28' y='32' width='44' height='6' rx='3' fill='%23C9A84C'/></svg>">
-    <style>
-        :root {
-            --brick-deep: #2D2667;
-            --brick: #3A35A0;
-            --brick-light: #5B5BC4;
-            --cream: #F0F2FF;
-            --cream-warm: #E6E8F5;
-            --cream-dark: #D6D9E8;
-            --forest: #2D3E5A;
-            --forest-light: #3E5A7A;
-            --forest-pale: #E8ECF0;
-            --steeple-white: #FFFFFF;
-            --gold: #C9A84C;
-            --gold-light: #E0C47A;
-            --charcoal: #1C2030;
-            --warm-gray: #565E6B;
-            --warm-gray-light: #868E9B;
-            --text-body: #2A2D3D;
-            --shadow-warm: rgba(45, 38, 103, 0.12);
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-            font-size: 16px;
-        }
-
-        body {
-            font-family: 'Lora', Georgia, serif;
-            color: var(--text-body);
-            background: var(--cream);
-            overflow-x: hidden;
-            -webkit-font-smoothing: antialiased;
-        }
-
-        /* ═══════════════════════════════════════
-           NAVIGATION
-        ═══════════════════════════════════════ */
-        .nav {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            z-index: 1000;
-            padding: 1rem 2rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            transition: all 0.5s ease;
-        }
-
-        .nav.scrolled {
-            background: rgba(240, 242, 255, 0.97);
-            backdrop-filter: blur(12px);
-            box-shadow: 0 2px 20px var(--shadow-warm);
-            padding: 0.7rem 2rem;
-        }
-
-        .nav-brand {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-            text-decoration: none;
-            color: var(--steeple-white);
-            transition: color 0.4s;
-        }
-
-        .nav.scrolled .nav-brand {
-            color: var(--brick-deep);
-        }
-
-        .nav-cross {
-            width: 28px;
-            height: 28px;
-            position: relative;
-        }
-
-        .nav-cross::before,
-        .nav-cross::after {
-            content: '';
-            position: absolute;
-            background: currentColor;
-            border-radius: 1px;
-        }
-
-        .nav-cross::before {
-            width: 3px;
-            height: 100%;
-            left: 50%;
-            transform: translateX(-50%);
-        }
-
-        .nav-cross::after {
-            width: 60%;
-            height: 3px;
-            top: 25%;
-            left: 50%;
-            transform: translateX(-50%);
-        }
-
-        .nav-brand-text {
-            font-family: 'Cormorant Garamond', serif;
-            font-weight: 600;
-            font-size: 1.1rem;
-            letter-spacing: 0.04em;
-            text-transform: uppercase;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 2rem;
-            list-style: none;
-        }
-
-        .nav-links a {
-            text-decoration: none;
-            color: var(--steeple-white);
-            font-family: 'Cormorant Garamond', serif;
-            font-weight: 500;
-            font-size: 1rem;
-            letter-spacing: 0.06em;
-            text-transform: uppercase;
-            position: relative;
-            transition: color 0.4s;
-        }
-
-        .nav.scrolled .nav-links a {
-            color: var(--warm-gray);
-        }
-
-        .nav-links a::after {
-            content: '';
-            position: absolute;
-            bottom: -4px;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background: var(--gold);
-            transition: width 0.3s ease;
-        }
-
-        .nav-links a:hover::after {
-            width: 100%;
-        }
-
-        .nav-links a:hover {
-            color: var(--gold-light);
-        }
-
-        .nav.scrolled .nav-links a:hover {
-            color: var(--brick);
-        }
-
-        .nav-mobile-toggle {
-            display: none;
-            background: none;
-            border: none;
-            cursor: pointer;
-            padding: 0.5rem;
-        }
-
-        .nav-mobile-toggle span {
-            display: block;
-            width: 24px;
-            height: 2px;
-            background: var(--steeple-white);
-            margin: 6px 0;
-            transition: all 0.3s;
-        }
-
-        .nav.scrolled .nav-mobile-toggle span {
-            background: var(--brick-deep);
-        }
-
-        /* ═══════════════════════════════════════
-           HERO SECTION
-        ═══════════════════════════════════════ */
-        .hero {
-            position: relative;
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            overflow: hidden;
-        }
-
-        .hero-overlay {
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(135deg, #1C2030, #2D2667, #3A35A0, #1C2030);
-            background-size: 400% 400%;
-            animation: heroGradientShift 12s ease infinite;
-            z-index: 1;
-        }
-
-        @keyframes heroGradientShift {
-            0%   { background-position: 0% 50%; }
-            50%  { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-        }
-
-        .hero-content {
-            position: relative;
-            z-index: 2;
-            text-align: center;
-            color: var(--steeple-white);
-            padding: 2rem;
-            max-width: 900px;
-        }
-
-        .hero-subtitle-top {
-            font-family: 'Cormorant Garamond', serif;
-            font-weight: 500;
-            font-size: 1.1rem;
-            letter-spacing: 0.25em;
-            text-transform: uppercase;
-            color: var(--gold-light);
-            margin-bottom: 1.5rem;
-            opacity: 0;
-            transform: translateY(20px);
-            animation: fadeUp 1s 0.3s forwards;
-        }
-
-        .hero-title {
-            font-family: 'Playfair Display', serif;
-            font-weight: 700;
-            font-size: clamp(2.5rem, 6vw, 4.5rem);
-            line-height: 1.15;
-            margin-bottom: 0.5rem;
-            opacity: 0;
-            transform: translateY(20px);
-            animation: fadeUp 1s 0.5s forwards;
-        }
-
-        .hero-location {
-            font-family: 'Cormorant Garamond', serif;
-            font-weight: 400;
-            font-size: 1.3rem;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-            color: var(--cream-warm);
-            margin-bottom: 2rem;
-            opacity: 0;
-            transform: translateY(20px);
-            animation: fadeUp 1s 0.7s forwards;
-        }
-
-        .hero-motto {
-            font-family: 'Cormorant Garamond', serif;
-            font-style: italic;
-            font-size: 1.1rem;
-            letter-spacing: 0.08em;
-            color: var(--gold-light);
-            margin-bottom: 1.5rem;
-            opacity: 0;
-            transform: translateY(20px);
-            animation: fadeUp 1s 0.85s forwards;
-        }
-
-        .hero-divider {
-            width: 60px;
-            height: 2px;
-            background: var(--gold);
-            margin: 0 auto 2rem;
-            opacity: 0;
-            animation: fadeUp 1s 0.9s forwards;
-        }
-
-        .hero-verse {
-            font-family: 'Lora', serif;
-            font-style: italic;
-            font-size: 1.15rem;
-            line-height: 1.7;
-            color: var(--cream-warm);
-            max-width: 600px;
-            margin: 0 auto 2.5rem;
-            opacity: 0;
-            transform: translateY(20px);
-            animation: fadeUp 1s 1.1s forwards;
-        }
-
-        .hero-cta {
-            display: inline-block;
-            font-family: 'Cormorant Garamond', serif;
-            font-weight: 600;
-            font-size: 1rem;
-            letter-spacing: 0.15em;
-            text-transform: uppercase;
-            color: var(--steeple-white);
-            border: 2px solid var(--gold);
-            padding: 1rem 2.5rem;
-            text-decoration: none;
-            transition: all 0.4s ease;
-            opacity: 0;
-            transform: translateY(20px);
-            animation: fadeUp 1s 1.3s forwards;
-        }
-
-        .hero-cta:hover {
-            background: var(--gold);
-            color: var(--charcoal);
-        }
-
-        .hero-visit-link {
-            display: block;
-            font-family: 'Cormorant Garamond', serif;
-            font-weight: 600;
-            font-size: 0.85rem;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-            color: rgba(255,255,255,0.75);
-            text-decoration: none;
-            margin-top: 1rem;
-            transition: color 0.3s ease;
-            opacity: 0;
-            animation: fadeUp 1s 1.3s forwards;
-        }
-
-        .hero-visit-link:hover {
-            color: var(--gold);
-        }
-
-        .hero-scroll {
-            position: absolute;
-            bottom: 2rem;
-            left: 50%;
-            transform: translateX(-50%);
-            z-index: 2;
-            opacity: 0;
-            animation: fadeUp 1s 1.6s forwards;
-        }
-
-        .hero-scroll-line {
-            width: 1px;
-            height: 50px;
-            background: linear-gradient(to bottom, var(--gold-light), transparent);
-            margin: 0 auto;
-            animation: scrollPulse 2s ease-in-out infinite;
-        }
-
-        @keyframes scrollPulse {
-            0%, 100% { opacity: 0.4; transform: scaleY(1); }
-            50% { opacity: 1; transform: scaleY(1.2); }
-        }
-
-        @keyframes fadeUp {
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        /* ═══════════════════════════════════════
-           SECTION STYLES
-        ═══════════════════════════════════════ */
-        .section {
-            padding: 6rem 2rem;
-        }
-
-        .section-header {
-            text-align: center;
-            margin-bottom: 4rem;
-        }
-
-        .section-label {
-            font-family: 'Cormorant Garamond', serif;
-            font-weight: 500;
-            font-size: 0.9rem;
-            letter-spacing: 0.25em;
-            text-transform: uppercase;
-            color: var(--brick);
-            margin-bottom: 1rem;
-        }
-
-        .section-title {
-            font-family: 'Playfair Display', serif;
-            font-weight: 700;
-            font-size: clamp(2rem, 4vw, 3rem);
-            color: var(--charcoal);
-            margin-bottom: 1.5rem;
-            line-height: 1.2;
-        }
-
-        .section-divider {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 1rem;
-            margin-bottom: 1rem;
-        }
-
-        .section-divider::before,
-        .section-divider::after {
-            content: '';
-            width: 40px;
-            height: 1px;
-            background: var(--gold);
-        }
-
-        .section-divider-cross {
-            width: 12px;
-            height: 12px;
-            position: relative;
-        }
-
-        .section-divider-cross::before,
-        .section-divider-cross::after {
-            content: '';
-            position: absolute;
-            background: var(--gold);
-        }
-
-        .section-divider-cross::before {
-            width: 2px;
-            height: 100%;
-            left: 50%;
-            transform: translateX(-50%);
-        }
-
-        .section-divider-cross::after {
-            width: 100%;
-            height: 2px;
-            top: 50%;
-            transform: translateY(-50%);
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        /* ═══════════════════════════════════════
-           WELCOME / ABOUT
-        ═══════════════════════════════════════ */
-        .about {
-            background: var(--steeple-white);
-        }
-
-        .about-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 4rem;
-            align-items: center;
-        }
-
-        .about-text p {
-            font-size: 1.05rem;
-            line-height: 1.85;
-            color: var(--warm-gray);
-            margin-bottom: 1.5rem;
-        }
-
-        .about-text p:first-child::first-letter {
-            font-family: 'Playfair Display', serif;
-            font-size: 3.5rem;
-            float: left;
-            line-height: 1;
-            margin-right: 0.5rem;
-            margin-top: 0.1rem;
-            color: var(--brick);
-            font-weight: 700;
-        }
-
-        .about-values {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 1.5rem;
-            margin-top: 2rem;
-        }
-
-        .about-value {
-            background: var(--cream);
-            border-radius: 4px;
-            border-left: 3px solid var(--gold);
-        }
-
-        .about-value h3 {
-            font-family: 'Cormorant Garamond', serif;
-            font-weight: 600;
-            font-size: 1.1rem;
-            color: var(--charcoal);
-            margin-bottom: 0.3rem;
-            letter-spacing: 0.03em;
-        }
-
-        .about-value p {
-            font-size: 0.9rem !important;
-            line-height: 1.6 !important;
-            margin-bottom: 0 !important;
-        }
-
-        .about-image-side {
-            position: relative;
-        }
-
-        .about-image-frame {
-            position: relative;
-            padding: 1.5rem;
-        }
-
-        .about-image-frame::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            right: 0;
-            width: 60%;
-            height: 60%;
-            border-top: 2px solid var(--gold);
-            border-right: 2px solid var(--gold);
-        }
-
-        .about-image-frame::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 60%;
-            height: 60%;
-            border-bottom: 2px solid var(--gold);
-            border-left: 2px solid var(--gold);
-        }
-
-        .about-image-frame img {
-            width: 100%;
-            display: block;
-            border-radius: 2px;
-        }
-
-        .about-verse-banner {
-            background: var(--brick-deep);
-            color: var(--cream);
-            text-align: center;
-            padding: 3rem 2rem;
-            font-family: 'Playfair Display', serif;
-            font-style: italic;
-            font-size: 1.3rem;
-            line-height: 1.7;
-        }
-
-        .about-verse-banner cite {
-            display: block;
-            font-family: 'Cormorant Garamond', serif;
-            font-style: normal;
-            font-size: 0.9rem;
-            letter-spacing: 0.15em;
-            text-transform: uppercase;
-            color: var(--gold-light);
-            margin-top: 1rem;
-        }
-
-        /* ═══════════════════════════════════════
-           SERVICE TIMES
-        ═══════════════════════════════════════ */
-        .services {
-            background: var(--cream);
-            position: relative;
-        }
-
-        .services::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background:
-                radial-gradient(circle at 20% 50%, rgba(45, 38, 103, 0.03) 0%, transparent 50%),
-                radial-gradient(circle at 80% 50%, rgba(45, 62, 90, 0.03) 0%, transparent 50%);
-            pointer-events: none;
-        }
-
-        .services-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 2rem;
-            position: relative;
-        }
-
-        .service-card {
-            background: var(--steeple-white);
-            padding: 2.5rem 2rem;
-            text-align: center;
-            border-radius: 4px;
-            box-shadow: 0 4px 20px var(--shadow-warm);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .service-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 4px;
-            background: linear-gradient(90deg, var(--brick), var(--gold), var(--brick));
-        }
-
-        .service-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 8px 30px var(--shadow-warm);
-        }
-
-        .service-icon {
-            width: 50px;
-            height: 50px;
-            margin: 0 auto 1.5rem;
-            position: relative;
-        }
-
-        .service-icon-cross {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-        }
-
-        .service-icon-cross::before,
-        .service-icon-cross::after {
-            content: '';
-            position: absolute;
-            background: var(--brick);
-        }
-
-        .service-icon-cross::before {
-            width: 2px;
-            height: 30px;
-            left: 50%;
-            top: 50%;
-            transform: translate(-50%, -50%);
-        }
-
-        .service-icon-cross::after {
-            width: 20px;
-            height: 2px;
-            left: 50%;
-            top: 35%;
-            transform: translate(-50%, -50%);
-        }
-
-        .service-day {
-            font-family: 'Cormorant Garamond', serif;
-            font-weight: 600;
-            font-size: 0.85rem;
-            letter-spacing: 0.2em;
-            text-transform: uppercase;
-            color: var(--brick);
-            margin-bottom: 0.75rem;
-        }
-
-        .service-name {
-            font-family: 'Playfair Display', serif;
-            font-weight: 600;
-            font-size: 1.4rem;
-            color: var(--charcoal);
-            margin-bottom: 0.75rem;
-        }
-
-        .service-time {
-            font-family: 'Cormorant Garamond', serif;
-            font-weight: 500;
-            font-size: 1.6rem;
-            color: var(--forest);
-            margin-bottom: 1rem;
-        }
-
-        .service-desc {
-            font-size: 0.95rem;
-            line-height: 1.6;
-            color: var(--warm-gray);
-        }
-
-        .fb-live-badge {
-            display: inline-block;
-            margin-top: 1rem;
-            padding: 0.4rem 0.85rem;
-            background: #1877F2;
-            color: #fff;
-            border-radius: 20px;
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 0.85rem;
-            font-weight: 600;
-            letter-spacing: 0.04em;
-            text-decoration: none;
-            transition: background 0.2s;
-        }
-
-        .fb-live-badge:hover {
-            background: #0e5fc1;
-        }
-
-        /* ═══════════════════════════════════════
-           PASTOR'S MESSAGE
-        ═══════════════════════════════════════ */
-        .pastor {
-            background: var(--charcoal);
-            color: var(--cream);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .pastor::before {
-            content: '';
-            position: absolute;
-            top: -100px;
-            right: -100px;
-            width: 400px;
-            height: 400px;
-            border: 1px solid rgba(122, 110, 201, 0.1);
-            border-radius: 50%;
-        }
-
-        .pastor::after {
-            content: '';
-            position: absolute;
-            bottom: -150px;
-            left: -150px;
-            width: 500px;
-            height: 500px;
-            border: 1px solid rgba(122, 110, 201, 0.08);
-            border-radius: 50%;
-        }
-
-        .pastor .section-label {
-            color: var(--gold);
-        }
-
-        .pastor .section-title {
-            color: var(--cream);
-        }
-
-        .pastor-layout {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 3rem;
-            align-items: center;
-            max-width: 1000px;
-            margin: 0 auto;
-        }
-
-        .pastor-photo {
-            border-radius: 8px;
-            overflow: hidden;
-            box-shadow: 0 20px 50px rgba(0,0,0,0.4);
-        }
-
-        .pastor-photo img {
-            width: 100%;
-            height: auto;
-            display: block;
-        }
-
-        .pastor-content {
-            text-align: center;
-            position: relative;
-            z-index: 1;
-        }
-
-        @media (max-width: 768px) {
-            .pastor-layout {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        .pastor-quote-mark {
-            font-family: 'Playfair Display', serif;
-            font-size: 6rem;
-            color: var(--gold);
-            opacity: 0.3;
-            line-height: 1;
-            margin-bottom: -2rem;
-        }
-
-        .pastor-message {
-            font-family: 'Lora', serif;
-            font-size: 1.15rem;
-            line-height: 2;
-            color: var(--cream-warm);
-            margin-bottom: 2.5rem;
-            font-style: italic;
-        }
-
-        .pastor-name {
-            font-family: 'Cormorant Garamond', serif;
-            font-weight: 600;
-            font-size: 1.2rem;
-            color: var(--gold);
-            letter-spacing: 0.08em;
-        }
-
-        .pastor-title {
-            font-family: 'Cormorant Garamond', serif;
-            font-weight: 400;
-            font-size: 0.9rem;
-            color: var(--warm-gray-light);
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-            margin-top: 0.3rem;
-        }
-
-        /* ═══════════════════════════════════════
-           EVENTS
-        ═══════════════════════════════════════ */
-        .events {
-            background: var(--steeple-white);
-        }
-
-        .events-list {
-            display: grid;
-            gap: 1.5rem;
-            max-width: 900px;
-            margin: 0 auto;
-        }
-
-        .event-item {
-            display: grid;
-            grid-template-columns: 100px 1fr auto;
-            gap: 2rem;
-            align-items: center;
-            padding: 2rem;
-            background: var(--cream);
-            border-radius: 4px;
-            transition: transform 0.3s ease;
-            border-left: 4px solid transparent;
-        }
-
-        .event-item:hover {
-            transform: translateX(4px);
-            border-left-color: var(--brick);
-        }
-
-        .event-date {
-            text-align: center;
-        }
-
-        .event-month {
-            font-family: 'Cormorant Garamond', serif;
-            font-weight: 600;
-            font-size: 0.8rem;
-            letter-spacing: 0.15em;
-            text-transform: uppercase;
-            color: var(--brick);
-        }
-
-        .event-day-num {
-            font-family: 'Playfair Display', serif;
-            font-weight: 700;
-            font-size: 2.5rem;
-            color: var(--charcoal);
-            line-height: 1.1;
-        }
-
-        .event-details h3 {
-            font-family: 'Playfair Display', serif;
-            font-weight: 600;
-            font-size: 1.2rem;
-            color: var(--charcoal);
-            margin-bottom: 0.3rem;
-        }
-
-        .event-details p {
-            font-size: 0.95rem;
-            color: var(--warm-gray);
-            line-height: 1.5;
-        }
-
-        .event-time-badge {
-            font-family: 'Cormorant Garamond', serif;
-            font-weight: 600;
-            font-size: 0.85rem;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-            color: var(--forest);
-            background: var(--forest-pale);
-            padding: 0.5rem 1rem;
-            border-radius: 3px;
-            white-space: nowrap;
-        }
-
-        /* ═══════════════════════════════════════
-           GALLERY
-        ═══════════════════════════════════════ */
-        .gallery {
-            background: var(--charcoal);
-            padding: 6rem 2rem;
-        }
-
-        .gallery .section-label {
-            color: var(--gold);
-        }
-
-        .gallery .section-title {
-            color: var(--steeple-white);
-        }
-
-        .gallery-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 0.75rem;
-            max-width: 1100px;
-            margin: 0 auto;
-        }
-
-        .gallery-item {
-            overflow: hidden;
-            border-radius: 3px;
-            aspect-ratio: 4/3;
-            cursor: pointer;
-        }
-
-        .gallery-item img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-            transition: transform 0.5s ease;
-        }
-
-        .gallery-item:nth-child(5) img {
-            object-position: top center;
-        }
-
-        .gallery-item:hover img {
-            transform: scale(1.04);
-        }
-
-        .gallery-cta {
-            text-align: center;
-            margin-top: 2.5rem;
-        }
-
-        .gallery-cta a {
-            display: inline-block;
-            font-family: 'Cormorant Garamond', serif;
-            font-weight: 600;
-            font-size: 1rem;
-            letter-spacing: 0.15em;
-            text-transform: uppercase;
-            color: var(--steeple-white);
-            border: 1px solid rgba(201, 168, 76, 0.5);
-            padding: 0.9rem 2.5rem;
-            text-decoration: none;
-            transition: all 0.3s;
-        }
-
-        .gallery-cta a:hover {
-            background: var(--gold);
-            border-color: var(--gold);
-            color: var(--charcoal);
-        }
-
-        @media (max-width: 768px) {
-            .gallery-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-            .gallery-item:first-child {
-                grid-column: span 2;
-            }
-        }
-
-        /* ═══════════════════════════════════════
-           CONTACT
-        ═══════════════════════════════════════ */
-        .contact {
-            background: var(--cream);
-            position: relative;
-        }
-
-        .contact-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 4rem;
-            align-items: start;
-        }
-
-        /* ═══════════════════════════════════════
-           GIVE SECTION
-        ═══════════════════════════════════════ */
-        .give {
-            background: var(--charcoal);
-            padding: 6rem 2rem;
-        }
-
-        .give .section-label { color: var(--gold); }
-        .give .section-title { color: var(--cream); }
-
-        .give-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 1.5rem;
-            max-width: 1100px;
-            margin: 3rem auto 0;
-        }
-
-        .give-card {
-            background: rgba(255,255,255,0.06);
-            border: 1px solid rgba(255,255,255,0.1);
-            border-radius: 8px;
-            padding: 2rem 1.5rem;
-            text-align: center;
-            color: var(--cream);
-        }
-
-        .give-card-icon {
-            font-size: 2rem;
-            margin-bottom: 1rem;
-        }
-
-        .give-card-title {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 0.8rem;
-            letter-spacing: 0.15em;
-            text-transform: uppercase;
-            color: var(--gold);
-            margin-bottom: 1rem;
-        }
-
-        .give-card p {
-            font-family: 'Lora', serif;
-            font-size: 0.9rem;
-            line-height: 1.7;
-            color: rgba(255,255,255,0.75);
-        }
-
-        .give-card a {
-            color: var(--gold);
-            text-decoration: none;
-        }
-
-        .give-cta-link {
-            display: inline-block;
-            margin-top: 1rem;
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 0.85rem;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-            color: var(--gold);
-            text-decoration: none;
-            border-bottom: 1px solid var(--gold);
-            padding-bottom: 2px;
-        }
-
-        .give-description {
-            text-align: center;
-            font-family: 'Lora', serif;
-            font-size: 1rem;
-            line-height: 1.8;
-            color: rgba(255,255,255,0.7);
-            max-width: 600px;
-            margin: 0 auto;
-        }
-
-        @media (max-width: 768px) {
-            .give-grid { grid-template-columns: 1fr 1fr; }
-        }
-
-        @media (max-width: 480px) {
-            .give-grid { grid-template-columns: 1fr; }
-        }
-
-        .contact-info h3 {
-            font-family: 'Playfair Display', serif;
-            font-weight: 600;
-            font-size: 1.5rem;
-            color: var(--charcoal);
-            margin-bottom: 2rem;
-        }
-
-        .contact-item {
-            display: flex;
-            gap: 1.25rem;
-            margin-bottom: 2rem;
-            align-items: flex-start;
-        }
-
-        .contact-icon {
-            width: 44px;
-            height: 44px;
-            background: var(--brick-deep);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-            color: var(--cream);
-            font-size: 1.1rem;
-        }
-
-        .contact-item-label {
-            font-family: 'Cormorant Garamond', serif;
-            font-weight: 600;
-            font-size: 0.85rem;
-            letter-spacing: 0.15em;
-            text-transform: uppercase;
-            color: var(--brick);
-            margin-bottom: 0.25rem;
-        }
-
-        .contact-item-value {
-            font-size: 1rem;
-            line-height: 1.6;
-            color: var(--warm-gray);
-        }
-
-        .contact-map {
-            position: relative;
-            border-radius: 4px;
-            overflow: hidden;
-            box-shadow: 0 4px 20px var(--shadow-warm);
-            min-height: 350px;
-            background: var(--cream-dark);
-        }
-
-        .contact-map iframe {
-            display: block;
-            width: 100%;
-            height: 100%;
-            min-height: 350px;
-            border: 0;
-        }
-
-        /* ═══════════════════════════════════════
-           CONTACT FORM
-        ═══════════════════════════════════════ */
-        .contact-form-wrap {
-            background: var(--steeple-white);
-            border-radius: 4px;
-            padding: 2.5rem;
-            box-shadow: 0 4px 20px var(--shadow-warm);
-        }
-
-        .contact-form-wrap h3 {
-            font-family: 'Playfair Display', serif;
-            font-weight: 600;
-            font-size: 1.4rem;
-            color: var(--charcoal);
-            margin-bottom: 1.5rem;
-        }
-
-        .form-group {
-            margin-bottom: 1.25rem;
-        }
-
-        .form-group label {
-            display: block;
-            font-family: 'Cormorant Garamond', serif;
-            font-weight: 600;
-            font-size: 0.85rem;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-            color: var(--brick);
-            margin-bottom: 0.4rem;
-        }
-
-        .form-group input,
-        .form-group select,
-        .form-group textarea {
-            width: 100%;
-            padding: 0.75rem 1rem;
-            border: 1px solid #ccc;
-            border-radius: 3px;
-            font-family: 'Lora', serif;
-            font-size: 0.95rem;
-            color: var(--charcoal);
-            background: var(--cream);
-            transition: border-color 0.2s;
-            box-sizing: border-box;
-        }
-
-        .form-group input:focus,
-        .form-group select:focus,
-        .form-group textarea:focus {
-            outline: none;
-            border-color: var(--brick);
-        }
-
-        .form-group textarea {
-            min-height: 120px;
-            resize: vertical;
-        }
-
-        .form-honeypot {
-            position: absolute;
-            left: -9999px;
-            width: 1px;
-            height: 1px;
-            overflow: hidden;
-        }
-
-        .form-turnstile {
-            margin-bottom: 1.25rem;
-        }
-
-        .form-submit {
-            width: 100%;
-            padding: 0.9rem;
-            background: var(--brick-deep);
-            color: var(--steeple-white);
-            border: none;
-            border-radius: 3px;
-            font-family: 'Cormorant Garamond', serif;
-            font-weight: 600;
-            font-size: 1rem;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-            cursor: pointer;
-            transition: background 0.2s;
-        }
-
-        .form-submit:hover { background: var(--brick); }
-        .form-submit:disabled { opacity: 0.6; cursor: not-allowed; }
-
-        .form-status {
-            margin-top: 1rem;
-            padding: 0.75rem 1rem;
-            border-radius: 3px;
-            font-size: 0.95rem;
-            display: none;
-        }
-
-        .form-status.success { background: #e8f5e9; color: #2e7d32; display: block; }
-        .form-status.error { background: #fdecea; color: #c62828; display: block; }
-
-        /* ═══════════════════════════════════════
-           SOCIAL LINKS
-        ═══════════════════════════════════════ */
-        .social-links {
-            display: flex;
-            gap: 0.75rem;
-            margin-top: 1.5rem;
-        }
-
-        .social-link {
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            background: rgba(201, 168, 76, 0.15);
-            border: 1px solid rgba(201, 168, 76, 0.3);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-decoration: none;
-            color: var(--gold);
-            font-family: 'Cormorant Garamond', serif;
-            font-weight: 700;
-            font-size: 1rem;
-            transition: all 0.3s;
-        }
-
-        .social-link:hover {
-            background: var(--gold);
-            color: var(--charcoal);
-            border-color: var(--gold);
-        }
-
-        .contact-social {
-            margin-top: 1.5rem;
-            padding-top: 1.5rem;
-            border-top: 1px solid var(--cream-dark);
-        }
-
-        .contact-social-label {
-            font-family: 'Cormorant Garamond', serif;
-            font-weight: 600;
-            font-size: 0.85rem;
-            letter-spacing: 0.15em;
-            text-transform: uppercase;
-            color: var(--brick);
-            margin-bottom: 0.75rem;
-        }
-
-        /* placeholder — keep min-height reference intact */
-        .contact-map-placeholder {
-            min-height: 350px;
-            border: 0;
-        }
-
-        /* ═══════════════════════════════════════
-           FOOTER
-        ═══════════════════════════════════════ */
-        .footer {
-            background: var(--charcoal);
-            color: var(--cream-warm);
-            padding: 4rem 2rem 2rem;
-        }
-
-        .footer-top {
-            display: grid;
-            grid-template-columns: 2fr 1fr 1fr;
-            gap: 3rem;
-            max-width: 1200px;
-            margin: 0 auto 3rem;
-        }
-
-        .footer-brand {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-            margin-bottom: 1.5rem;
-            color: var(--cream);
-        }
-
-        .footer-brand .nav-cross {
-            color: var(--gold);
-        }
-
-        .footer-brand-text {
-            font-family: 'Cormorant Garamond', serif;
-            font-weight: 600;
-            font-size: 1.1rem;
-            letter-spacing: 0.04em;
-            text-transform: uppercase;
-        }
-
-        .footer-desc {
-            font-size: 0.95rem;
-            line-height: 1.7;
-            color: var(--warm-gray-light);
-            max-width: 380px;
-        }
-
-        .footer h4 {
-            font-family: 'Cormorant Garamond', serif;
-            font-weight: 600;
-            font-size: 1rem;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-            color: var(--gold);
-            margin-bottom: 1.25rem;
-        }
-
-        .footer-links {
-            list-style: none;
-        }
-
-        .footer-links li {
-            margin-bottom: 0.75rem;
-        }
-
-        .footer-links a {
-            color: var(--warm-gray-light);
-            text-decoration: none;
-            font-size: 0.95rem;
-            transition: color 0.3s;
-        }
-
-        .footer-links a:hover {
-            color: var(--gold-light);
-        }
-
-        .footer-bottom {
-            border-top: 1px solid rgba(122, 110, 201, 0.15);
-            padding-top: 2rem;
-            max-width: 1200px;
-            margin: 0 auto;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .footer-copyright {
-            font-size: 0.85rem;
-            color: var(--warm-gray-light);
-        }
-
-        .footer-verse {
-            font-family: 'Lora', serif;
-            font-style: italic;
-            font-size: 0.85rem;
-            color: var(--warm-gray-light);
-        }
-
-        /* ═══════════════════════════════════════
-           SCROLL ANIMATIONS
-        ═══════════════════════════════════════ */
-        .reveal {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: opacity 0.8s ease, transform 0.8s ease;
-        }
-
-        .reveal.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        .reveal-delay-1 { transition-delay: 0.1s; }
-        .reveal-delay-2 { transition-delay: 0.2s; }
-        .reveal-delay-3 { transition-delay: 0.3s; }
-        .reveal-delay-4 { transition-delay: 0.4s; }
-
-        /* ═══════════════════════════════════════
-           ENHANCED ANIMATIONS & HOVER EFFECTS
-        ═══════════════════════════════════════ */
-
-        /* Section divider animated draw-in */
-        .section-divider::before,
-        .section-divider::after {
-            transform: scaleX(0);
-            transform-origin: center;
-            transition: transform 0.6s ease 0.3s;
-        }
-        .visible .section-divider::before,
-        .visible .section-divider::after {
-            transform: scaleX(1);
-        }
-
-        /* Service cards — gradient glow + icon spin */
-        .service-card {
-            background: linear-gradient(160deg, var(--steeple-white) 0%, var(--cream) 100%);
-        }
-        .service-card::after {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(160deg, rgba(45,38,103,0) 0%, rgba(45,38,103,0.04) 100%);
-            opacity: 0;
-            transition: opacity 0.4s ease;
-            border-radius: 4px;
-        }
-        .service-card:hover::after { opacity: 1; }
-        .service-card:hover {
-            transform: translateY(-6px);
-            box-shadow: 0 16px 40px rgba(45,38,103,0.18);
-        }
-        .service-card::before {
-            background: linear-gradient(90deg, var(--brick-deep), var(--gold), var(--brick-deep));
-            background-size: 200% 100%;
-            transition: background-position 0.5s ease;
-        }
-        .service-card:hover::before { background-position: right center; }
-        .service-card:hover .service-icon-cross::before,
-        .service-card:hover .service-icon-cross::after {
-            background: var(--gold);
-            transition: background 0.3s ease;
-        }
-
-        /* About values — gradient fill on hover */
-        .about-value {
-            transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
-            position: relative;
-            overflow: hidden;
-        }
-        .about-value::after {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(135deg, rgba(45,38,103,0.06), rgba(201,168,76,0.08));
-            opacity: 0;
-            transition: opacity 0.4s ease;
-        }
-        .about-value:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 6px 20px rgba(45,38,103,0.1);
-            border-left-color: var(--gold);
-        }
-        .about-value:hover::after { opacity: 1; }
-
-        /* Event items — gradient wash on hover */
-        .event-item {
-            transition: transform 0.3s ease, border-left-color 0.3s ease, background 0.4s ease, box-shadow 0.3s ease;
-        }
-        .event-item:hover {
-            transform: translateX(6px);
-            border-left-color: var(--gold);
-            background: linear-gradient(135deg, rgba(45,38,103,0.04), var(--cream));
-            box-shadow: 0 4px 20px rgba(45,38,103,0.08);
-        }
-        .event-item:hover .event-day-num {
-            color: var(--brick);
-            transition: color 0.3s ease;
-        }
-
-        /* Gallery — overlay on hover */
-        .gallery-item {
-            position: relative;
-        }
-        .gallery-item::after {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(to top, rgba(45,38,103,0.7) 0%, transparent 60%);
-            opacity: 0;
-            transition: opacity 0.4s ease;
-        }
-        .gallery-item:hover::after { opacity: 1; }
-
-        /* Contact icons — pulse ring */
-        .contact-icon {
-            transition: transform 0.3s ease;
-        }
-        .contact-icon:hover {
-            transform: scale(1.1);
-        }
-        .contact-item:hover .contact-icon {
-            animation: pulseRing 0.6s ease;
-        }
-        @keyframes pulseRing {
-            0%   { box-shadow: 0 0 0 0 rgba(45,38,103,0.4); }
-            70%  { box-shadow: 0 0 0 10px rgba(45,38,103,0); }
-            100% { box-shadow: 0 0 0 0 rgba(45,38,103,0); }
-        }
-
-        /* CTA buttons — shimmer sweep */
-        .hero-cta, .gallery-cta a, .form-submit {
-            position: relative;
-            overflow: hidden;
-        }
-        .hero-cta::after, .gallery-cta a::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 60%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
-            transform: skewX(-20deg);
-            transition: left 0.5s ease;
-        }
-        .hero-cta:hover::after, .gallery-cta a:hover::after { left: 150%; }
-
-        /* Facebook Live badge — live pulse dot */
-        .fb-live-badge {
-            position: relative;
-            padding-left: 1.5rem;
-        }
-        .fb-live-badge::before {
-            content: '';
-            position: absolute;
-            left: 0.6rem;
-            top: 50%;
-            transform: translateY(-50%);
-            width: 7px;
-            height: 7px;
-            background: #ff4444;
-            border-radius: 50%;
-            animation: livePulse 1.5s ease-in-out infinite;
-        }
-        @keyframes livePulse {
-            0%, 100% { opacity: 1; transform: translateY(-50%) scale(1); }
-            50%       { opacity: 0.5; transform: translateY(-50%) scale(1.4); }
-        }
-
-        /* Verse banner subtle gradient animation */
-        .about-verse-banner {
-            background: linear-gradient(135deg, #1C2030, #2D2667, #2D3E5A);
-            background-size: 300% 300%;
-            animation: verseBannerShift 10s ease infinite;
-        }
-        @keyframes verseBannerShift {
-            0%   { background-position: 0% 50%; }
-            50%  { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-        }
-
-        /* Pastor section — subtle floating circles */
-        .pastor::before {
-            animation: floatCircle 8s ease-in-out infinite;
-        }
-        .pastor::after {
-            animation: floatCircle 12s ease-in-out infinite reverse;
-        }
-        @keyframes floatCircle {
-            0%, 100% { transform: translate(0, 0); }
-            50%       { transform: translate(20px, -20px); }
-        }
-
-        /* Social link hover spin */
-        .social-link {
-            transition: all 0.3s ease, transform 0.3s ease;
-        }
-        .social-link:hover {
-            transform: rotate(10deg) scale(1.1);
-        }
-
-        /* Nav link hover — color shift */
-        .nav-links a {
-            transition: color 0.3s ease, letter-spacing 0.3s ease;
-        }
-        .nav-links a:hover {
-            letter-spacing: 0.1em;
-        }
-
-        /* ═══════════════════════════════════════
-           RESPONSIVE
-        ═══════════════════════════════════════ */
-        @media (max-width: 968px) {
-            .about-grid {
-                grid-template-columns: 1fr;
-                gap: 3rem;
-            }
-
-            .about-image-side {
-                order: -1;
-            }
-
-            .services-grid {
-                grid-template-columns: 1fr;
-                max-width: 500px;
-                margin: 0 auto;
-            }
-
-            .contact-grid {
-                grid-template-columns: minmax(0, 1fr);
-            }
-
-            .footer-top {
-                grid-template-columns: 1fr;
-                gap: 2rem;
-            }
-
-            .footer-bottom {
-                flex-direction: column;
-                gap: 1rem;
-                text-align: center;
-            }
-        }
-
-        @media (max-width: 768px) {
-            .nav-links {
-                display: none;
-                position: absolute;
-                top: 100%;
-                left: 0;
-                right: 0;
-                background: rgba(240, 242, 255, 0.98);
-                backdrop-filter: blur(12px);
-                flex-direction: column;
-                padding: 2rem;
-                gap: 1.5rem;
-                box-shadow: 0 4px 20px var(--shadow-warm);
-            }
-
-            .nav-links.open {
-                display: flex;
-            }
-
-            .nav-links a {
-                color: var(--charcoal) !important;
-                font-size: 1.1rem;
-            }
-
-            .nav-mobile-toggle {
-                display: block;
-            }
-
-            .section {
-                padding: 4rem 1.5rem;
-            }
-
-            .about-values {
-                grid-template-columns: 1fr;
-            }
-
-            .event-item {
-                grid-template-columns: 80px 1fr;
-                gap: 1rem;
-            }
-
-            .event-time-badge {
-                grid-column: 2;
-                justify-self: start;
-            }
-
-            .hero-content {
-                padding: 1rem;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .contact-form-wrap {
-                padding: 1.75rem 0.75rem;
-            }
-
-            .event-item {
-                grid-template-columns: 1fr;
-                text-align: center;
-            }
-
-            .event-time-badge {
-                grid-column: 1;
-                justify-self: center;
-            }
-        }
-        /* ═══════════════════════════════════════
-           CSS 3D TRANSFORMS
-        ═══════════════════════════════════════ */
-
-        /* Service cards — mouse-follow 3D tilt (applied via JS) */
-        .services-grid {
-            perspective: 1200px;
-        }
-        .service-card {
-            transform-style: preserve-3d;
-            will-change: transform;
-        }
-
-        /* About values — 3D flip card */
-        .about-values {
-            perspective: 800px;
-        }
-        .about-value {
-            transform-style: preserve-3d;
-            position: relative;
-            min-height: 130px;
-            cursor: pointer;
-        }
-        .about-value-inner {
-            position: relative;
-            width: 100%;
-            min-height: 130px;
-            transform-style: preserve-3d;
-            transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
-        }
-        .about-value:hover .about-value-inner {
-            transform: rotateY(180deg);
-        }
-        .about-value-front,
-        .about-value-back {
-            position: absolute;
-            inset: 0;
-            backface-visibility: hidden;
-            -webkit-backface-visibility: hidden;
-            padding: 1.5rem;
-            box-sizing: border-box;
-            border-radius: 2px;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: flex-start;
-            width: 100%;
-            height: 100%;
-        }
-        .about-value-front {
-            background: var(--cream);
-        }
-        .about-value-back {
-            background: linear-gradient(135deg, var(--brick-deep), var(--brick));
-            transform: rotateY(180deg);
-            text-align: center;
-            align-items: center;
-        }
-        .about-value-back p {
-            font-family: 'Lora', serif;
-            font-style: italic;
-            font-size: 0.9rem !important;
-            line-height: 1.5 !important;
-            color: var(--cream-warm) !important;
-            margin-bottom: 0.5rem !important;
-            max-width: 18ch;
-        }
-        .about-value-back cite {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 0.75rem;
-            color: var(--gold-light);
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-            font-style: normal;
-        }
-
-        /* Gallery — 3D perspective tilt on hover */
-        .gallery-grid {
-            perspective: 1000px;
-        }
-        .gallery-item {
-            transform-style: preserve-3d;
-            transition: transform 0.4s ease, box-shadow 0.4s ease;
-        }
-        .gallery-item:hover {
-            transform: rotateX(3deg) rotateY(-3deg) scale(1.03);
-            box-shadow: 8px 12px 30px rgba(0,0,0,0.4);
-        }
-
-        /* Event items — 3D depth lift */
-        .event-item {
-            transform-style: preserve-3d;
-            transition: transform 0.3s ease, border-left-color 0.3s ease, background 0.4s ease, box-shadow 0.3s ease;
-        }
-        .event-item:hover {
-            transform: translateX(6px) translateZ(8px) rotateX(1deg);
-        }
-
-        /* Hero CTA — 3D press on click */
-        .hero-cta:active {
-            transform: translateY(2px) scale(0.97);
-            transition: transform 0.1s ease;
-        }
-
-        /* Contact form — 3D lift on focus-within */
-        .contact-form-wrap {
-            transition: transform 0.4s ease, box-shadow 0.4s ease;
-        }
-        .contact-form-wrap:focus-within {
-            box-shadow: 0 20px 50px rgba(45,38,103,0.15);
-        }
-
-        /* Pastor quote mark — 3D depth */
-        .pastor-quote-mark {
-            transform: translateZ(20px);
-            display: inline-block;
-        }
-
-        /* Footer brand — subtle 3D tilt on hover */
-        .footer-brand {
-            transition: transform 0.3s ease;
-            transform-style: preserve-3d;
-        }
-        .footer-brand:hover {
-            transform: rotateY(-5deg) translateZ(5px);
-        }
-    </style>
+    <meta name="format-detection" content="telephone=no">
+    <link rel="canonical" href="https://snowhillmbc.com/">
+    <link rel="icon" href="/images/mark.svg" type="image/svg+xml">
+    <link rel="preload" href="fonts/instrument-serif-normal-400.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="style.css">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Church",
+      "name": "Snow Hill Missionary Baptist Church",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "531 Marion-Amos Rd",
+        "addressLocality": "Roseboro",
+        "addressRegion": "NC",
+        "postalCode": "28382"
+      },
+      "telephone": "(910) 525-4300",
+      "email": "info@snowhillmbc.com",
+      "url": "https://snowhillmbc.com/",
+      "sameAs": ["https://www.facebook.com/groups/137597172940164"]
+    }
+    </script>
+    <script src="site.js" defer></script>
 </head>
 <body>
+  <a class="skip pill" href="#home">Skip to content</a>
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M6 4v16l14-8Z" fill="currentColor"/></symbol>
+    <symbol id="heart" viewBox="0 0 24 24"><path d="M12 21C9 18 2 13 2 8.5 2 3 8 1 12 6c4-5 10-3 10 2.5C22 13 15 18 12 21Z"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
+    <symbol id="back" viewBox="0 0 24 24"><path d="M21 12H3m7-7-7 7 7 7"/></symbol>
+    <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="phone" viewBox="0 0 24 24"><path d="M3 3q2-1 5-1l2 6-3 2q2 5 7 7l2-3 6 2q0 3-1 5C11 22 2 13 3 3Z"/></symbol>
+    <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 6 9 7 9-7"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m4 4 16 16M4 20 20 4"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><path d="M1 18h22M5 18a7 7 0 0 1 14 0M12 3v4M3 8l3 3M21 8l-3 3M6 22h12"/></symbol>
+    <symbol id="live" viewBox="0 0 24 24"><path d="M10 8v8l6-4Z M6 6a8.5 8.5 0 0 0 0 12 M18 6a8.5 8.5 0 0 1 0 12 M3.4 3.6a12 12 0 0 0 0 16.8 M20.6 3.6a12 12 0 0 1 0 16.8"/></symbol>
+    <symbol id="menu" viewBox="0 0 24 24"><path d="M1 8h22M1 16h22"/></symbol>
+    <symbol id="top" viewBox="0 0 24 24"><path d="M12 21V3m-8 8 8-8 8 8"/></symbol>
+  </svg>
 
-    <!-- ═══ NAVIGATION ═══ -->
-    <nav class="nav" id="nav">
-        <a href="#" class="nav-brand">
-            <div class="nav-cross"></div>
-            <span class="nav-brand-text">Snow Hill MBC</span>
-        </a>
-        <ul class="nav-links" id="navLinks">
-            <li><a href="#about">About</a></li>
-            <li><a href="#services">Services</a></li>
-            <li><a href="#pastor">Pastor</a></li>
-            <li><a href="#events">Events</a></li>
-            <li><a href="#give">Give</a></li>
-            <li><a href="#gallery">Gallery</a></li>
-            <li><a href="#contact">Contact</a></li>
-        </ul>
-        <button class="nav-mobile-toggle" id="navToggle" aria-label="Toggle navigation">
-            <span></span>
-            <span></span>
-            <span></span>
-        </button>
+  <header class="masthead">
+    <h1><a href="#home" class="brand"><svg class="cross" viewBox="0 0 44 58" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7">
+        <path d="M19 1h6v14h17v6H25v33l-3 3-3-3V21H2v-6h17z"/>
+        <path d="M14 5v5H6M30 5v5h8M6 26h8v19M38 26h-8v19"/>
+      </svg>
+        <span>Snow Hill <small>Missionary Baptist Church</small></span>
+      </a></h1>
+    <a href="#give" class="give-link"><svg class="icon" aria-hidden="true"><use href="#heart"/></svg> Give</a>
+    <a href="#footer-links" class="fallback-menu" aria-label="Menu"><svg class="icon" aria-hidden="true"><use href="#menu"/></svg></a>
+    <button id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="navLinks" hidden>
+      <svg class="icon" aria-hidden="true"><use href="#menu"/></svg><svg class="icon" aria-hidden="true"><use href="#close"/></svg>
+    </button>
+    <nav id="navLinks" aria-label="Primary">
+      <a href="#visit">Plan Your Visit</a>
+      <a href="#services">Service Times</a>
+      <a href="#pastor">Pastor</a>
+      <a href="#about">Our Story</a>
+      <a href="#events">Events</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#contact">Contact</a>
     </nav>
+  </header>
 
-    <!-- ═══ HERO ═══ -->
-    <section class="hero" id="home">
-        <div class="hero-overlay"></div>
-        <div class="hero-content">
-            <p class="hero-subtitle-top">Welcome Home</p>
-            <h1 class="hero-title">Snow Hill Missionary<br>Baptist Church</h1>
-            <p class="hero-location">Roseboro, North Carolina</p>
-            <p class="hero-motto">"Adjust my life to Him" — Luke 9:23–24</p>
-            <div class="hero-divider"></div>
-            <p class="hero-verse">"As for me and my household,<br>we will serve the Lord."<br>— Joshua 24:15</p>
-            <a href="#services" class="hero-cta">Join Us This Sunday</a>
-            <a href="#about" class="hero-visit-link">New Here? Plan Your Visit →</a>
+  <main>
+    <section class="hero" id="home" tabindex="-1" aria-label="Welcome">
+      <div class="film">
+        <picture class="frame current">
+          <source type="image/webp" srcset="images/opt/community-6-480.webp 480w, images/opt/community-6-960.webp 960w, images/opt/community-6-1072.webp 1072w" sizes="(min-width: 700px) 72vw, max(100vw, 54vh)">
+          <img loading="eager" fetchpriority="high" src="images/opt/community-6-960.jpg" srcset="images/opt/community-6-480.jpg 480w, images/opt/community-6-960.jpg 960w, images/opt/community-6-1072.jpg 1072w" sizes="(min-width: 700px) 72vw, max(100vw, 54vh)" width="1072" height="1440" alt="A smiling woman holding flowers in the sanctuary">
+        </picture>
+        <picture class="frame meal" aria-hidden="true">
+          <source type="image/webp" srcset="images/opt/community-7-480.webp 480w, images/opt/community-7-960.webp 960w, images/opt/community-7-1312.webp 1312w" sizes="(min-width: 700px) max(72vw, 180vh), 145vh">
+          <img loading="lazy" src="images/opt/community-7-960.jpg" srcset="images/opt/community-7-480.jpg 480w, images/opt/community-7-960.jpg 960w, images/opt/community-7-1312.jpg 1312w" sizes="(min-width: 700px) max(72vw, 180vh), 145vh" width="1312" height="640" alt="A smiling man serving food outdoors">
+        </picture>
+        <picture class="frame church" aria-hidden="true">
+          <source type="image/webp" srcset="images/opt/church-building-480.webp 480w, images/opt/church-building-960.webp 960w, images/opt/church-building-1333.webp 1333w" sizes="(min-width: 700px) max(72vw, 180vh), 145vh">
+          <img loading="lazy" src="images/opt/church-building-960.jpg" srcset="images/opt/church-building-480.jpg 480w, images/opt/church-building-960.jpg 960w, images/opt/church-building-1333.jpg 1333w" sizes="(min-width: 700px) max(72vw, 180vh), 145vh" width="1333" height="640" alt="The brick entrance and white steeple of Snow Hill Missionary Baptist Church">
+        </picture>
+      </div>
+      <div class="invitation">
+        <a class="location" href="https://www.google.com/maps/dir/?api=1&amp;destination=531+Marion-Amos+Rd%2C+Roseboro%2C+NC+28382"><svg class="icon" aria-hidden="true"><use href="#pin"/></svg> 531 Marion-Amos Rd, Roseboro, NC <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+        <h2>Come as<br><em>you are.</em></h2>
+        <div class="actions">
+          <a class="pill" href="#visit">Plan your visit <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="watch" href="https://www.facebook.com/groups/137597172940164"><span><svg class="icon" aria-hidden="true"><use href="#play"/></svg></span>Watch on Facebook</a>
         </div>
-        <div class="hero-scroll">
-            <div class="hero-scroll-line"></div>
+      </div>
+      <div class="rail">
+        <a href="#services"><svg class="icon" aria-hidden="true"><use href="#sun"/></svg><span>Morning Worship <strong>11:00 AM</strong></span></a>
+        <a href="https://www.facebook.com/groups/137597172940164"><svg class="icon" aria-hidden="true"><use href="#live"/></svg><span>Facebook Live <strong>11:45 AM</strong></span></a>
+        <div class="controls" hidden>
+          <span class="count" aria-hidden="true"><b>01</b><i></i>03</span>
+          <span class="sr-only" aria-live="polite"></span>
+          <button aria-label="Previous photo"><svg class="icon" aria-hidden="true"><use href="#back"/></svg></button>
+          <button aria-label="Next photo"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
         </div>
+      </div>
     </section>
 
-    <!-- ═══ ABOUT ═══ -->
-    <section class="section about" id="about">
-        <div class="container">
-            <div class="section-header reveal">
-                <p class="section-label">Our Story</p>
-                <h2 class="section-title">A Place of Faith,<br>Family &amp; Fellowship</h2>
-                <div class="section-divider">
-                    <div class="section-divider-cross"></div>
-                </div>
-            </div>
-
-            <div class="about-grid">
-                <div class="about-text reveal">
-                    <p>Snow Hill Missionary Baptist Church has stood as a beacon of faith and fellowship in the heart of Roseboro, North Carolina for generations. Rooted in the rich traditions of the Baptist faith, our congregation is a family — bound together by love, service, and an unwavering commitment to God's Word.</p>
-                    <p>We believe that the church is more than a building — it is the living body of Christ, called to serve our community with compassion, to worship with joy, and to grow together in grace. Whether you've been walking with Christ for decades or are taking your very first steps of faith, you will find a home here at Snow Hill.</p>
-
-                    <div class="about-values">
-                        <div class="about-value reveal reveal-delay-1">
-                            <div class="about-value-inner">
-                                <div class="about-value-front">
-                                    <h3>Faith</h3>
-                                    <p>Grounded in Scripture, guided by the Holy Spirit</p>
-                                </div>
-                                <div class="about-value-back">
-                                    <p>"Faith is the substance of things hoped for, the evidence of things not seen."</p>
-                                    <cite>Hebrews 11:1</cite>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="about-value reveal reveal-delay-2">
-                            <div class="about-value-inner">
-                                <div class="about-value-front">
-                                    <h3>Fellowship</h3>
-                                    <p>A family united in love and service</p>
-                                </div>
-                                <div class="about-value-back">
-                                    <p>"As iron sharpens iron, so one person sharpens another."</p>
-                                    <cite>Proverbs 27:17</cite>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="about-value reveal reveal-delay-3">
-                            <div class="about-value-inner">
-                                <div class="about-value-front">
-                                    <h3>Service</h3>
-                                    <p>Serving our community with Christ's compassion</p>
-                                </div>
-                                <div class="about-value-back">
-                                    <p>"Serve one another humbly in love."</p>
-                                    <cite>Galatians 5:13</cite>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="about-value reveal reveal-delay-4">
-                            <div class="about-value-inner">
-                                <div class="about-value-front">
-                                    <h3>Growth</h3>
-                                    <p>Growing deeper in faith, reaching further in love</p>
-                                </div>
-                                <div class="about-value-back">
-                                    <p>"Grow in the grace and knowledge of our Lord and Savior Jesus Christ."</p>
-                                    <cite>2 Peter 3:18</cite>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="about-image-side reveal">
-                    <div class="about-image-frame">
-                        <img src="images/church-building.jpg" alt="Snow Hill Missionary Baptist Church building">
-                    </div>
-                </div>
-            </div>
+    <section class="paper split section" id="visit" tabindex="-1">
+      <div class="visit-info">
+        <p class="label">Welcome Home</p>
+        <h2>Plan Your <em>Visit</em></h2>
+        <picture class="building">
+          <source type="image/webp" srcset="images/opt/church-building-480.webp 480w, images/opt/church-building-960.webp 960w, images/opt/church-building-1333.webp 1333w" sizes="(min-width: 850px) 36vw, 88vw">
+          <img loading="lazy" src="images/opt/church-building-960.jpg" srcset="images/opt/church-building-480.jpg 480w, images/opt/church-building-960.jpg 960w, images/opt/church-building-1333.jpg 1333w" sizes="(min-width: 850px) 36vw, 88vw" width="1333" height="640" alt="The brick entrance and white steeple of Snow Hill Missionary Baptist Church">
+        </picture>
+        <div class="directions">
+          <address>531 Marion-Amos Rd<br>Roseboro, NC 28382</address>
+          <a class="line" href="https://www.google.com/maps/dir/?api=1&amp;destination=531+Marion-Amos+Rd%2C+Roseboro%2C+NC+28382">Get directions <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
         </div>
+        <div class="connect">
+          <a href="tel:9105254300"><svg class="icon" aria-hidden="true"><use href="#phone"/></svg> (910) 525-4300</a>
+          <a href="mailto:info@snowhillmbc.com"><svg class="icon" aria-hidden="true"><use href="#mail"/></svg> info@snowhillmbc.com</a>
+          <a id="visitor" href="#contactForm">New Visitor / Plan a Visit <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+      </div>
+      <section class="schedule" id="services" tabindex="-1">
+        <p class="label">Worship With Us</p>
+        <h2>Service Times</h2>
+        <div>
+          <p class="day">Sunday</p>
+          <h3>Sunday School <span>9:30 AM</span></h3>
+          <p>Biblical teaching and discussion for all ages — children, youth, and adults.</p>
+        </div>
+        <div>
+          <p class="day">Sunday</p>
+          <h3>Morning Worship <span>11:00 AM</span></h3>
+          <p>Our main worship service with praise, prayer, and the preaching of God's Word.</p>
+          <a href="https://www.facebook.com/groups/137597172940164"><svg class="icon" aria-hidden="true"><use href="#live"/></svg> Facebook Live — 11:45 AM <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+        </div>
+        <div>
+          <p class="day">Wednesday</p>
+          <h3>Bible Study <span>7:00 PM</span></h3>
+          <p>Midweek study and prayer — dive deeper into Scripture with your church family.</p>
+        </div>
+      </section>
     </section>
 
-    <!-- ═══ VERSE BANNER ═══ -->
-    <div class="about-verse-banner reveal">
-        <div class="container">
-            "Let us not become weary in doing good, for at the proper time we will reap a harvest if we do not give up."
-            <cite>Galatians 6:9</cite>
+    <section class="split section" id="pastor" tabindex="-1">
+      <figure>
+        <picture>
+          <source type="image/webp" srcset="images/opt/community-1-480.webp 480w, images/opt/community-1-960.webp 960w, images/opt/community-1-1600.webp 1600w" sizes="(min-width: 850px) 36vw, 100vw">
+          <img loading="lazy" src="images/opt/community-1-960.jpg" srcset="images/opt/community-1-480.jpg 480w, images/opt/community-1-960.jpg 960w, images/opt/community-1-1600.jpg 1600w" sizes="(min-width: 850px) 36vw, 100vw" width="1600" height="2134" alt="Rev. Dr. S.E. Bryant seated at a desk with an open Bible">
+        </picture>
+      </figure>
+      <div class="letter">
+        <p class="label">From the Pastor</p>
+        <h2>A Word of <em>Welcome</em></h2>
+        <p>On behalf of the entire Snow Hill Missionary Baptist Church family, I want to extend a warm and heartfelt welcome to you. Whether you are looking for a new church home, seeking to grow in your faith, or simply curious about who we are — our doors and our hearts are open to you.</p>
+        <p>At Snow Hill, we believe that God has a purpose for every life and a plan for every soul. We are here to walk alongside you on your journey, to lift you up in prayer, and to celebrate the goodness of God together. Come as you are. You are loved, you are welcome, and you belong.</p>
+        <p class="signature">Rev. Dr. S.E. Bryant &amp; First Lady Del Bryant</p>
+        <p>Snow Hill Missionary Baptist Church</p>
+      </div>
+    </section>
+
+    <section id="about" tabindex="-1">
+      <div class="section wine">
+        <div class="split story">
+          <div>
+            <p class="label">Our Story</p>
+            <h2>A Place of Faith,<br>Family &amp; <em>Fellowship</em></h2>
+            <blockquote class="motto">"Adjust my life to Him" <cite>Luke 9:23–24</cite></blockquote>
+          </div>
+          <div>
+            <p>Snow Hill Missionary Baptist Church has stood as a beacon of faith and fellowship in the heart of Roseboro, North Carolina for generations. Rooted in the rich traditions of the Baptist faith, our congregation is a family — bound together by love, service, and an unwavering commitment to God's Word.</p>
+            <p>We believe that the church is more than a building — it is the living body of Christ, called to serve our community with compassion, to worship with joy, and to grow together in grace. Whether you've been walking with Christ for decades or are taking your very first steps of faith, you will find a home here at Snow Hill.</p>
+          </div>
         </div>
+        <div class="pillars">
+          <div>
+            <h3><span aria-hidden="true">01</span> Faith</h3>
+            <p>Grounded in Scripture, guided by the Holy Spirit</p>
+            <blockquote>"Faith is the substance of things hoped for, the evidence of things not seen." <cite>Hebrews 11:1</cite></blockquote>
+          </div>
+          <div>
+            <h3><span aria-hidden="true">02</span> Fellowship</h3>
+            <p>A family united in love and service</p>
+            <blockquote>"As iron sharpens iron, so one person sharpens another." <cite>Proverbs 27:17</cite></blockquote>
+          </div>
+          <div>
+            <h3><span aria-hidden="true">03</span> Service</h3>
+            <p>Serving our community with Christ's compassion</p>
+            <blockquote>"Serve one another humbly in love." <cite>Galatians 5:13</cite></blockquote>
+          </div>
+          <div>
+            <h3><span aria-hidden="true">04</span> Growth</h3>
+            <p>Growing deeper in faith, reaching further in love</p>
+            <blockquote>"Grow in the grace and knowledge of our Lord and Savior Jesus Christ." <cite>2 Peter 3:18</cite></blockquote>
+          </div>
+        </div>
+      </div>
+      <blockquote class="verse">
+        <picture>
+          <source type="image/webp" srcset="images/opt/community-4-480.webp 480w, images/opt/community-4-960.webp 960w, images/opt/community-4-1312.webp 1312w" sizes="100vw">
+          <img loading="lazy" src="images/opt/community-4-960.jpg" srcset="images/opt/community-4-480.jpg 480w, images/opt/community-4-960.jpg 960w, images/opt/community-4-1312.jpg 1312w" sizes="100vw" width="1312" height="640" alt="">
+        </picture>
+        <p>"Let us not become weary in doing good, for at the proper time <em>we will reap a harvest</em> if we do not give up."</p>
+        <cite>Galatians 6:9</cite>
+      </blockquote>
+    </section>
+
+    <section class="section paper" id="events" tabindex="-1">
+      <div class="spread">
+        <div>
+          <p class="label">Upcoming</p>
+          <h2>Church Events</h2>
+        </div>
+        <a class="line" href="#services">Join Us This Sunday <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+      <div class="events-list">
+        <article class="event-item" data-weekday="0">
+          <time class="event-date" hidden><span class="event-month"></span> <span class="event-day-num"></span></time>
+          <div>
+            <h3>Sunday Worship Service</h3>
+            <strong>11:00 AM</strong>
+            <p>Join us for praise, prayer, and the Word. All are welcome.</p>
+          </div>
+        </article>
+        <article class="event-item" data-weekday="1">
+          <time class="event-date" hidden><span class="event-month"></span> <span class="event-day-num"></span></time>
+          <div>
+            <h3>Monday Night Prayer</h3>
+            <strong>6:30 – 7:00 PM</strong>
+            <p>Join us for a time of prayer and intercession together.</p>
+          </div>
+        </article>
+        <article class="event-item" data-weekday="3">
+          <time class="event-date" hidden><span class="event-month"></span> <span class="event-day-num"></span></time>
+          <div>
+            <h3>Wednesday Outreach Class</h3>
+            <strong>6:30 – 7:00 PM</strong>
+            <p>Community outreach training and preparation.</p>
+          </div>
+        </article>
+        <article class="event-item" data-weekday="3">
+          <time class="event-date" hidden><span class="event-month"></span> <span class="event-day-num"></span></time>
+          <div>
+            <h3>Wednesday Night Bible Study</h3>
+            <strong>7:00 PM</strong>
+            <p>Continuing our series on the Book of James — faith in action.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section wine" id="gallery" tabindex="-1">
+      <p class="label">Our Community</p>
+      <h2>Life at <em>Snow Hill</em></h2>
+      <div class="photos">
+        <a href="images/opt/community-7-1312.jpg">
+          <picture>
+            <source type="image/webp" srcset="images/opt/community-7-480.webp 480w, images/opt/community-7-960.webp 960w, images/opt/community-7-1312.webp 1312w" sizes="(min-width: 850px) 40vw, 88vw">
+            <img loading="lazy" src="images/opt/community-7-960.jpg" srcset="images/opt/community-7-480.jpg 480w, images/opt/community-7-960.jpg 960w, images/opt/community-7-1312.jpg 1312w" sizes="(min-width: 850px) 40vw, 88vw" width="1312" height="640" alt="A smiling man serving food outdoors">
+          </picture>
+          <svg class="icon" aria-hidden="true"><use href="#expand"/></svg>
+        </a>
+        <a href="images/opt/community-4-1312.jpg">
+          <picture>
+            <source type="image/webp" srcset="images/opt/community-4-480.webp 480w, images/opt/community-4-960.webp 960w, images/opt/community-4-1312.webp 1312w" sizes="(min-width: 850px) 30vw, 44vw">
+            <img loading="lazy" src="images/opt/community-4-960.jpg" srcset="images/opt/community-4-480.jpg 480w, images/opt/community-4-960.jpg 960w, images/opt/community-4-1312.jpg 1312w" sizes="(min-width: 850px) 30vw, 44vw" width="1312" height="640" alt="Members preparing meals under a shelter">
+          </picture>
+          <svg class="icon" aria-hidden="true"><use href="#expand"/></svg>
+        </a>
+        <a href="images/opt/community-5-960.jpg">
+          <picture>
+            <source type="image/webp" srcset="images/opt/community-5-480.webp 480w, images/opt/community-5-960.webp 960w" sizes="(min-width: 850px) 30vw, 44vw">
+            <img loading="lazy" src="images/opt/community-5-960.jpg" srcset="images/opt/community-5-480.jpg 480w, images/opt/community-5-960.jpg 960w" sizes="(min-width: 850px) 30vw, 44vw" width="960" height="516" alt="Group gathered beside a truck with meals and drinks">
+          </picture>
+          <svg class="icon" aria-hidden="true"><use href="#expand"/></svg>
+        </a>
+        <a href="images/opt/community-6-1072.jpg">
+          <picture>
+            <source type="image/webp" srcset="images/opt/community-6-480.webp 480w, images/opt/community-6-960.webp 960w, images/opt/community-6-1072.webp 1072w" sizes="(min-width: 850px) 18vw, 44vw">
+            <img loading="lazy" src="images/opt/community-6-960.jpg" srcset="images/opt/community-6-480.jpg 480w, images/opt/community-6-960.jpg 960w, images/opt/community-6-1072.jpg 1072w" sizes="(min-width: 850px) 18vw, 44vw" width="1072" height="1440" alt="A smiling woman holding flowers in the sanctuary">
+          </picture>
+          <svg class="icon" aria-hidden="true"><use href="#expand"/></svg>
+        </a>
+        <a href="images/opt/community-2-1316.jpg">
+          <picture>
+            <source type="image/webp" srcset="images/opt/community-2-480.webp 480w, images/opt/community-2-960.webp 960w, images/opt/community-2-1316.webp 1316w" sizes="(min-width: 850px) 32vw, 44vw">
+            <img loading="lazy" src="images/opt/community-2-960.jpg" srcset="images/opt/community-2-480.jpg 480w, images/opt/community-2-960.jpg 960w, images/opt/community-2-1316.jpg 1316w" sizes="(min-width: 850px) 32vw, 44vw" width="1316" height="640" alt="Man in a blue cap outside the church entrance">
+          </picture>
+          <svg class="icon" aria-hidden="true"><use href="#expand"/></svg>
+        </a>
+        <a href="images/opt/community-3-1312.jpg">
+          <picture>
+            <source type="image/webp" srcset="images/opt/community-3-480.webp 480w, images/opt/community-3-960.webp 960w, images/opt/community-3-1312.webp 1312w" sizes="(min-width: 850px) 32vw, 44vw">
+            <img loading="lazy" src="images/opt/community-3-960.jpg" srcset="images/opt/community-3-480.jpg 480w, images/opt/community-3-960.jpg 960w, images/opt/community-3-1312.jpg 1312w" sizes="(min-width: 850px) 32vw, 44vw" width="1312" height="640" alt="Three men standing together outdoors in masks and gloves">
+          </picture>
+          <svg class="icon" aria-hidden="true"><use href="#expand"/></svg>
+        </a>
+        <a href="images/opt/community-1-1600.jpg">
+          <picture>
+            <source type="image/webp" srcset="images/opt/community-1-480.webp 480w, images/opt/community-1-960.webp 960w, images/opt/community-1-1600.webp 1600w" sizes="(min-width: 850px) 18vw, 44vw">
+            <img loading="lazy" src="images/opt/community-1-960.jpg" srcset="images/opt/community-1-480.jpg 480w, images/opt/community-1-960.jpg 960w, images/opt/community-1-1600.jpg 1600w" sizes="(min-width: 850px) 18vw, 44vw" width="1600" height="2134" alt="Rev. Dr. S.E. Bryant seated at a desk with an open Bible">
+          </picture>
+          <svg class="icon" aria-hidden="true"><use href="#expand"/></svg>
+        </a>
+      </div>
+      <a href="https://www.facebook.com/groups/137597172940164/media" class="line">See More Photos on Facebook <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+      <dialog id="viewer" aria-label="Church gallery">
+        <form method="dialog"><button aria-label="Close photo" autofocus><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button></form>
+        <figure></figure>
+        <div class="viewer-controls">
+          <button aria-label="Previous photo"><svg class="icon" aria-hidden="true"><use href="#back"/></svg></button>
+          <output aria-live="polite"></output>
+          <button aria-label="Next photo"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+        </div>
+      </dialog>
+    </section>
+
+    <section id="give" class="section split" tabindex="-1">
+      <div>
+        <p class="label">Support the Ministry</p>
+        <h2>Give to <em>Snow Hill</em></h2>
+        <p>Your generosity sustains our worship, outreach, and community ministry. Every gift — large or small — is an act of faith and a blessing to our congregation and the families we serve.</p>
+        <blockquote class="motto">"As for me and my household, <em>we will serve the Lord."</em> <cite>Joshua 24:15</cite></blockquote>
+      </div>
+      <div class="ways">
+        <div>
+          <h3>In Person</h3>
+          <p>Bring your offering during Sunday Worship service at 11:00 AM. We receive tithes and offerings with joy and gratitude.</p>
+        </div>
+        <div>
+          <h3>By Mail</h3>
+          <address>Snow Hill Missionary Baptist Church<br>531 Marion-Amos Rd<br>Roseboro, NC 28382</address>
+        </div>
+        <div>
+          <h3>Cash App</h3>
+          <p>Send your gift instantly via Cash App to</p>
+          <a class="cash" href="https://cash.app/$SnowHillMBCRoseboro">$SnowHillMBCRoseboro <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+          <a class="pill" href="https://cash.app/$SnowHillMBCRoseboro"><svg class="icon" aria-hidden="true"><use href="#heart"/></svg> Tap to Give <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+        <div class="connect">
+          <h3>Questions</h3>
+          <a href="tel:9105254300"><svg class="icon" aria-hidden="true"><use href="#phone"/></svg> (910) 525-4300</a>
+          <a href="mailto:info@snowhillmbc.com"><svg class="icon" aria-hidden="true"><use href="#mail"/></svg> info@snowhillmbc.com</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section split paper" id="contact" tabindex="-1">
+      <div>
+        <p class="label">We'd Love to Hear From You</p>
+        <h2>Get In <em>Touch</em></h2>
+        <address class="connect">
+          <a href="https://www.google.com/maps/dir/?api=1&amp;destination=531+Marion-Amos+Rd%2C+Roseboro%2C+NC+28382"><svg class="icon" aria-hidden="true"><use href="#pin"/></svg> 531 Marion-Amos Rd, Roseboro, NC 28382</a>
+          <a href="tel:9105254300"><svg class="icon" aria-hidden="true"><use href="#phone"/></svg> (910) 525-4300</a>
+          <a href="mailto:info@snowhillmbc.com"><svg class="icon" aria-hidden="true"><use href="#mail"/></svg> info@snowhillmbc.com</a>
+          <a href="https://www.facebook.com/groups/137597172940164">Facebook Group <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+        </address>
+        <div class="map-actions">
+          <button id="loadMap" class="pill" hidden><svg class="icon" aria-hidden="true"><use href="#pin"/></svg> Load map</button>
+          <a class="line" href="https://www.google.com/maps/dir/?api=1&amp;destination=531+Marion-Amos+Rd%2C+Roseboro%2C+NC+28382">Get directions <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+        </div>
+        <div id="map"></div>
+      </div>
+      <form id="contactForm" action="/api/contact" method="post" tabindex="-1" aria-labelledby="message-heading">
+        <h3 id="message-heading">Send Us a Message</h3>
+        <div class="honeypot" aria-hidden="true">
+          <label for="cf-website">Website</label>
+          <input type="text" id="cf-website" name="website" tabindex="-1" autocomplete="off">
+        </div>
+        <label for="cf-name">Your Name</label>
+        <input type="text" id="cf-name" name="name" required maxlength="120" autocomplete="name">
+        <label for="cf-email">Email Address</label>
+        <input type="email" id="cf-email" name="email" required maxlength="254" autocomplete="email">
+        <label for="cf-subject">Subject (optional)</label>
+        <select id="cf-subject" name="subject">
+          <option value="" disabled selected>How can we help?</option>
+          <option value="General Inquiry">General Inquiry</option>
+          <option value="Prayer Request">Prayer Request</option>
+          <option value="New Visitor">New Visitor / Plan a Visit</option>
+          <option value="Membership">Membership Information</option>
+          <option value="Volunteer">Volunteer Opportunities</option>
+          <option value="Other">Other</option>
+        </select>
+        <label for="cf-message">Message (at least 10 characters)</label>
+        <textarea id="cf-message" name="message" required minlength="10" maxlength="5000" rows="4"></textarea>
+        <div id="cf-turnstile-wrap" hidden><div id="cf-turnstile"></div></div>
+        <button type="submit" class="pill" id="cf-submit">Send Message</button>
+        <div class="form-status" id="cf-status" role="status" aria-live="polite" tabindex="-1"></div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="wine">
+    <div class="footer-main">
+      <div>
+        <a href="#home" class="brand"><svg class="cross" viewBox="0 0 44 58" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7">
+        <path d="M19 1h6v14h17v6H25v33l-3 3-3-3V21H2v-6h17z"/>
+        <path d="M14 5v5H6M30 5v5h8M6 26h8v19M38 26h-8v19"/>
+      </svg>
+        <span>Snow Hill <small>Missionary Baptist Church</small></span>
+      </a>
+        <p>A beacon of faith, fellowship, and service in the heart of Roseboro, North Carolina. All are welcome in God's house.</p>
+      </div>
+      <nav id="footer-links" aria-label="Footer">
+        <a href="#visit">Plan Your Visit</a>
+        <a href="#services">Service Times</a>
+        <a href="#pastor">Pastor's Message</a>
+        <a href="#about">Our Story</a>
+        <a href="#events">Events</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#give">Give</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="connect">
+        <a href="tel:9105254300"><svg class="icon" aria-hidden="true"><use href="#phone"/></svg> (910) 525-4300</a>
+          <a href="mailto:info@snowhillmbc.com"><svg class="icon" aria-hidden="true"><use href="#mail"/></svg> info@snowhillmbc.com</a>
+        <a href="https://www.facebook.com/groups/137597172940164">Facebook Group <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+      </div>
     </div>
-
-    <!-- ═══ SERVICE TIMES ═══ -->
-    <section class="section services" id="services">
-        <div class="container">
-            <div class="section-header reveal">
-                <p class="section-label">Worship With Us</p>
-                <h2 class="section-title">Service Times</h2>
-                <div class="section-divider">
-                    <div class="section-divider-cross"></div>
-                </div>
-            </div>
-
-            <div class="services-grid">
-                <div class="service-card reveal reveal-delay-1">
-                    <div class="service-icon">
-                        <div class="service-icon-cross"></div>
-                    </div>
-                    <p class="service-day">Sunday</p>
-                    <h3 class="service-name">Sunday School</h3>
-                    <p class="service-time">9:30 AM</p>
-                    <p class="service-desc">Biblical teaching and discussion for all ages — children, youth, and adults.</p>
-                </div>
-
-                <div class="service-card reveal reveal-delay-2">
-                    <div class="service-icon">
-                        <div class="service-icon-cross"></div>
-                    </div>
-                    <p class="service-day">Sunday</p>
-                    <h3 class="service-name">Morning Worship</h3>
-                    <p class="service-time">11:00 AM</p>
-                    <p class="service-desc">Our main worship service with praise, prayer, and the preaching of God's Word.</p>
-                    <a href="https://www.facebook.com/groups/137597172940164" target="_blank" rel="noopener" class="fb-live-badge">&#128247; Facebook Live — 11:45 AM</a>
-                </div>
-
-                <div class="service-card reveal reveal-delay-3">
-                    <div class="service-icon">
-                        <div class="service-icon-cross"></div>
-                    </div>
-                    <p class="service-day">Wednesday</p>
-                    <h3 class="service-name">Bible Study</h3>
-                    <p class="service-time">7:00 PM</p>
-                    <p class="service-desc">Midweek study and prayer — dive deeper into Scripture with your church family.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ═══ PASTOR'S MESSAGE ═══ -->
-    <section class="section pastor" id="pastor">
-        <div class="container">
-            <div class="section-header reveal">
-                <p class="section-label">From the Pastor</p>
-                <h2 class="section-title">A Word of Welcome</h2>
-                <div class="section-divider">
-                    <div class="section-divider-cross"></div>
-                </div>
-            </div>
-
-            <div class="pastor-layout reveal">
-                <div class="pastor-photo">
-                    <img src="images/gallery/community-1.jpg" alt="Pastor & First Family — Snow Hill MBC">
-                </div>
-                <div class="pastor-content">
-                    <div class="pastor-quote-mark">&ldquo;</div>
-                    <p class="pastor-message">
-                        On behalf of the entire Snow Hill Missionary Baptist Church family, I want to extend a warm and heartfelt welcome to you. Whether you are looking for a new church home, seeking to grow in your faith, or simply curious about who we are — our doors and our hearts are open to you.<br><br>
-                        At Snow Hill, we believe that God has a purpose for every life and a plan for every soul. We are here to walk alongside you on your journey, to lift you up in prayer, and to celebrate the goodness of God together. Come as you are. You are loved, you are welcome, and you belong.
-                    </p>
-                    <p class="pastor-name">Rev. Dr. S.E. Bryant &amp; First Lady Del Bryant</p>
-                    <p class="pastor-title">Snow Hill Missionary Baptist Church</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ═══ EVENTS ═══ -->
-    <section class="section events" id="events">
-        <div class="container">
-            <div class="section-header reveal">
-                <p class="section-label">Upcoming</p>
-                <h2 class="section-title">Church Events</h2>
-                <div class="section-divider">
-                    <div class="section-divider-cross"></div>
-                </div>
-            </div>
-
-            <div class="events-list">
-                <div class="event-item reveal reveal-delay-1" data-weekday="0">
-                    <div class="event-date">
-                        <p class="event-month"></p>
-                        <p class="event-day-num"></p>
-                    </div>
-                    <div class="event-details">
-                        <h3>Sunday Worship Service</h3>
-                        <p>Join us for praise, prayer, and the Word. All are welcome.</p>
-                    </div>
-                    <span class="event-time-badge">11:00 AM</span>
-                </div>
-
-                <div class="event-item reveal reveal-delay-2" data-weekday="1">
-                    <div class="event-date">
-                        <p class="event-month"></p>
-                        <p class="event-day-num"></p>
-                    </div>
-                    <div class="event-details">
-                        <h3>Monday Night Prayer</h3>
-                        <p>Join us for a time of prayer and intercession together.</p>
-                    </div>
-                    <span class="event-time-badge">6:30 – 7:00 PM</span>
-                </div>
-
-                <div class="event-item reveal reveal-delay-3" data-weekday="3">
-                    <div class="event-date">
-                        <p class="event-month"></p>
-                        <p class="event-day-num"></p>
-                    </div>
-                    <div class="event-details">
-                        <h3>Wednesday Outreach Class</h3>
-                        <p>Community outreach training and preparation.</p>
-                    </div>
-                    <span class="event-time-badge">6:30 – 7:00 PM</span>
-                </div>
-
-                <div class="event-item reveal reveal-delay-4" data-weekday="3">
-                    <div class="event-date">
-                        <p class="event-month"></p>
-                        <p class="event-day-num"></p>
-                    </div>
-                    <div class="event-details">
-                        <h3>Wednesday Night Bible Study</h3>
-                        <p>Continuing our series on the Book of James — faith in action.</p>
-                    </div>
-                    <span class="event-time-badge">7:00 PM</span>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- ═══ GALLERY ═══ -->
-    <section class="gallery" id="gallery">
-        <div class="container">
-            <div class="section-header reveal">
-                <p class="section-label">Our Community</p>
-                <h2 class="section-title">Life at Snow Hill</h2>
-                <div class="section-divider">
-                    <div class="section-divider-cross"></div>
-                </div>
-            </div>
-
-            <div class="gallery-grid">
-                <div class="gallery-item reveal">
-                    <img src="images/gallery/community-2.jpg" alt="Snow Hill MBC community">
-                </div>
-                <div class="gallery-item reveal reveal-delay-2">
-                    <img src="images/gallery/community-3.jpg" alt="Snow Hill MBC community">
-                </div>
-                <div class="gallery-item reveal reveal-delay-3">
-                    <img src="images/gallery/community-4.jpg" alt="Snow Hill MBC community">
-                </div>
-                <div class="gallery-item reveal reveal-delay-4">
-                    <img src="images/gallery/community-5.jpg" alt="Snow Hill MBC community">
-                </div>
-                <div class="gallery-item reveal reveal-delay-4">
-                    <img src="images/gallery/community-6.jpg" alt="Snow Hill MBC community">
-                </div>
-                <div class="gallery-item reveal reveal-delay-4">
-                    <img src="images/gallery/community-7.jpg" alt="Snow Hill MBC community">
-                </div>
-            </div>
-
-            <div class="gallery-cta reveal">
-                <a href="https://www.facebook.com/groups/137597172940164/media" target="_blank" rel="noopener">See More Photos on Facebook</a>
-            </div>
-        </div>
-    </section>
-
-    <!-- ═══ GIVE ═══ -->
-    <section class="give" id="give">
-        <div class="container">
-            <div class="section-header reveal">
-                <p class="section-label">Support the Ministry</p>
-                <h2 class="section-title">Give to Snow Hill</h2>
-                <div class="section-divider"><div class="section-divider-cross"></div></div>
-            </div>
-            <p class="give-description reveal">Your generosity sustains our worship, outreach, and community ministry. Every gift — large or small — is an act of faith and a blessing to our congregation and the families we serve.</p>
-            <div class="give-grid">
-                <div class="give-card reveal">
-                    <div class="give-card-icon">🙏</div>
-                    <p class="give-card-title">In Person</p>
-                    <p>Bring your offering during Sunday Worship service at 11:00 AM. We receive tithes and offerings with joy and gratitude.</p>
-                </div>
-                <div class="give-card reveal reveal-delay-1">
-                    <div class="give-card-icon">✉️</div>
-                    <p class="give-card-title">By Mail</p>
-                    <p>Snow Hill Missionary Baptist Church<br>531 Marion-Amos Rd<br>Roseboro, NC 28382</p>
-                </div>
-                <div class="give-card reveal reveal-delay-2">
-                    <div class="give-card-icon">📱</div>
-                    <p class="give-card-title">Cash App</p>
-                    <p>Send your gift instantly via Cash App to<br><strong><a href="https://cash.app/$SnowHillMBCRoseboro" target="_blank" rel="noopener">$SnowHillMBCRoseboro</a></strong></p>
-                    <a href="https://cash.app/$SnowHillMBCRoseboro" target="_blank" rel="noopener" class="give-cta-link">Tap to Give →</a>
-                </div>
-                <div class="give-card reveal reveal-delay-3">
-                    <div class="give-card-icon">❤️</div>
-                    <p class="give-card-title">Questions</p>
-                    <p>Contact us at <a href="mailto:info@snowhillmbc.com">info@snowhillmbc.com</a> or call <a href="tel:9105254300">(910) 525-4300</a> for more information.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ═══ CONTACT ═══ -->
-    <section class="section contact" id="contact">
-        <div class="container">
-            <div class="section-header reveal">
-                <p class="section-label">Visit Us</p>
-                <h2 class="section-title">Get In Touch</h2>
-                <div class="section-divider">
-                    <div class="section-divider-cross"></div>
-                </div>
-            </div>
-
-            <div class="contact-grid">
-                <div class="contact-info reveal">
-                    <h3>We'd Love to Hear From You</h3>
-
-                    <div class="contact-item">
-                        <div class="contact-icon">&#9768;</div>
-                        <div>
-                            <p class="contact-item-label">Address</p>
-                            <p class="contact-item-value">531 Marion-Amos Rd<br>Roseboro, NC 28382</p>
-                        </div>
-                    </div>
-
-                    <div class="contact-item">
-                        <div class="contact-icon">&#9742;</div>
-                        <div>
-                            <p class="contact-item-label">Phone</p>
-                            <p class="contact-item-value">(910) 525-4300</p>
-                        </div>
-                    </div>
-
-                    <div class="contact-item">
-                        <div class="contact-icon">&#9993;</div>
-                        <div>
-                            <p class="contact-item-label">Email</p>
-                            <p class="contact-item-value"><a href="/cdn-cgi/l/email-protection#40292e262f00332e2f3728292c2c2d22236e232f2d" style="color:inherit"><span class="__cf_email__" data-cfemail="f0999e969fb0839e9f8798999c9c9d9293de939f9d">[email&#160;protected]</span></a></p>
-                        </div>
-                    </div>
-
-                    <div class="contact-item">
-                        <div class="contact-icon">&#128337;</div>
-                        <div>
-                            <p class="contact-item-label">Service Hours</p>
-                            <p class="contact-item-value">Sunday School: 9:30 AM<br>Morning Worship: 11:00 AM<br>Wed Bible Study: 7:00 PM</p>
-                        </div>
-                    </div>
-
-                    <div class="contact-social">
-                        <p class="contact-social-label">Follow Us</p>
-                        <div class="social-links">
-                            <a href="https://www.facebook.com/groups/137597172940164" target="_blank" rel="noopener" class="social-link" aria-label="Facebook Group">f</a>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="contact-form-wrap reveal reveal-delay-2">
-                    <h3>Send Us a Message</h3>
-                    <div class="contact-map" style="margin-bottom:1.5rem;">
-                        <iframe
-                            src="https://maps.google.com/maps?q=531+Marion-Amos+Rd,+Roseboro,+NC+28382&output=embed"
-                            allowfullscreen
-                            loading="lazy"
-                            referrerpolicy="no-referrer-when-downgrade"
-                            title="Snow Hill MBC location">
-                        </iframe>
-                    </div>
-                    <form id="contactForm">
-                        <div class="form-honeypot" aria-hidden="true">
-                            <label for="cf-website">Website</label>
-                            <input type="text" id="cf-website" name="website" tabindex="-1" autocomplete="off">
-                        </div>
-                        <div class="form-group">
-                            <label for="cf-name">Your Name</label>
-                            <input type="text" id="cf-name" name="name" required placeholder="Full name">
-                        </div>
-                        <div class="form-group">
-                            <label for="cf-email">Email Address</label>
-                            <input type="email" id="cf-email" name="email" required placeholder="your@email.com">
-                        </div>
-                        <div class="form-group">
-                            <label for="cf-subject">Subject</label>
-                            <select id="cf-subject" name="subject">
-                                <option value="" disabled selected>How can we help?</option>
-                                <option value="General Inquiry">General Inquiry</option>
-                                <option value="Prayer Request">Prayer Request</option>
-                                <option value="New Visitor">New Visitor / Plan a Visit</option>
-                                <option value="Membership">Membership Information</option>
-                                <option value="Volunteer">Volunteer Opportunities</option>
-                                <option value="Other">Other</option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label for="cf-message">Message</label>
-                            <textarea id="cf-message" name="message" required placeholder="Your message..."></textarea>
-                        </div>
-                        <div class="form-turnstile" id="cf-turnstile-wrap" hidden>
-                            <div id="cf-turnstile"></div>
-                        </div>
-                        <button type="submit" class="form-submit" id="cf-submit">Send Message</button>
-                        <div class="form-status" id="cf-status"></div>
-                    </form>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ═══ FOOTER ═══ -->
-    <footer class="footer">
-        <div class="footer-top">
-            <div>
-                <div class="footer-brand">
-                    <div class="nav-cross"></div>
-                    <span class="footer-brand-text">Snow Hill Missionary Baptist Church</span>
-                </div>
-                <p class="footer-desc">A beacon of faith, fellowship, and service in the heart of Roseboro, North Carolina. All are welcome in God's house.</p>
-            </div>
-
-            <div>
-                <h4>Quick Links</h4>
-                <ul class="footer-links">
-                    <li><a href="#about">About Us</a></li>
-                    <li><a href="#services">Service Times</a></li>
-                    <li><a href="#pastor">Pastor's Message</a></li>
-                    <li><a href="#events">Events</a></li>
-                    <li><a href="#gallery">Gallery</a></li>
-                    <li><a href="#contact">Contact</a></li>
-                </ul>
-            </div>
-
-            <div>
-                <h4>Connect</h4>
-                <ul class="footer-links">
-                    <li><a href="tel:9105254300">(910) 525-4300</a></li>
-                    <li><a href="/cdn-cgi/l/email-protection#97fef9f1f8d7e4f9f8e0fffefbfbfaf5f4b9f4f8fa"><span class="__cf_email__" data-cfemail="86efe8e0e9c6f5e8e9f1eeefeaeaebe4e5a8e5e9eb">[email&#160;protected]</span></a></li>
-                    <li><a href="#services">Sun School — 9:30 AM</a></li>
-                    <li><a href="#services">Worship — 11:00 AM</a></li>
-                    <li><a href="#services">Wed Bible Study — 7:00 PM</a></li>
-                </ul>
-                <div class="social-links" style="margin-top:1.25rem">
-                    <a href="https://www.facebook.com/groups/137597172940164" target="_blank" rel="noopener" class="social-link" aria-label="Facebook Group">f</a>
-                </div>
-            </div>
-        </div>
-
-        <div class="footer-bottom">
-            <p class="footer-copyright">&copy; 2026 Snow Hill Missionary Baptist Church. All rights reserved.</p>
-            <p class="footer-verse">"The Lord is my shepherd; I shall not want." — Psalm 23:1</p>
-        </div>
-    </footer>
-
-    <!-- ═══ SCRIPTS ═══ -->
-    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
-        // Navigation scroll effect
-        const nav = document.getElementById('nav');
-        window.addEventListener('scroll', () => {
-            nav.classList.toggle('scrolled', window.scrollY > 80);
-        });
-
-        // Mobile menu toggle
-        const navToggle = document.getElementById('navToggle');
-        const navLinks = document.getElementById('navLinks');
-        navToggle.addEventListener('click', () => {
-            navLinks.classList.toggle('open');
-        });
-
-        // Close mobile menu on link click
-        navLinks.querySelectorAll('a').forEach(link => {
-            link.addEventListener('click', () => {
-                navLinks.classList.remove('open');
-            });
-        });
-
-        // Scroll reveal animations
-        const revealElements = document.querySelectorAll('.reveal');
-        const revealObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                    revealObserver.unobserve(entry.target);
-                }
-            });
-        }, {
-            threshold: 0.15,
-            rootMargin: '0px 0px -50px 0px'
-        });
-
-        revealElements.forEach(el => revealObserver.observe(el));
-
-        // 3D mouse-tilt for service cards
-        document.querySelectorAll('.service-card').forEach(card => {
-            card.addEventListener('mousemove', e => {
-                const rect = card.getBoundingClientRect();
-                const x = (e.clientX - rect.left) / rect.width - 0.5;
-                const y = (e.clientY - rect.top) / rect.height - 0.5;
-                card.style.transform = `perspective(800px) rotateX(${-y * 12}deg) rotateY(${x * 12}deg) translateY(-6px)`;
-            });
-            card.addEventListener('mouseleave', () => {
-                card.style.transform = 'perspective(800px) rotateX(0) rotateY(0) translateY(0)';
-            });
-        });
-
-        // Contact form — Turnstile + fetch JSON (Chrome-safe addEventListener)
-        var turnstileConfig = null;
-        var turnstileReady = null;
-        var turnstileWidgetId = null;
-        var turnstileRequired = false;
-
-        function loadTurnstile(siteKey) {
-            if (!siteKey) return Promise.resolve(false);
-            if (turnstileReady) return turnstileReady;
-            turnstileRequired = true;
-
-            turnstileReady = new Promise((resolve, reject) => {
-                if (window.turnstile) {
-                    resolve(true);
-                    return;
-                }
-
-                var script = document.createElement('script');
-                script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
-                script.async = true;
-                script.defer = true;
-                script.onload = function() { resolve(true); };
-                script.onerror = function() { reject(new Error('Failed to load verification')); };
-                document.head.appendChild(script);
-            }).then(function() {
-                var wrap = document.getElementById('cf-turnstile-wrap');
-                var target = document.getElementById('cf-turnstile');
-                if (!wrap || !target || !window.turnstile || turnstileWidgetId !== null) {
-                    return true;
-                }
-                wrap.hidden = false;
-                turnstileWidgetId = window.turnstile.render(target, {
-                    sitekey: siteKey,
-                    theme: 'light',
-                    size: window.matchMedia('(max-width: 374px)').matches ? 'compact' : 'normal'
-                });
-                return true;
-            });
-
-            return turnstileReady;
-        }
-
-        async function ensureTurnstile() {
-            try {
-                if (!turnstileConfig) {
-                    var configRes = await fetch('/api/contact-config', { headers: { 'Accept': 'application/json' } });
-                    if (!configRes.ok) return false;
-                    turnstileConfig = await configRes.json();
-                }
-                if (!turnstileConfig.turnstileSiteKey) {
-                    turnstileRequired = false;
-                    return false;
-                }
-                await loadTurnstile(turnstileConfig.turnstileSiteKey);
-                return true;
-            } catch (err) {
-                turnstileRequired = false;
-                return false;
-            }
-        }
-
-        async function sendContactForm() {
-            var btn = document.getElementById('cf-submit');
-            var form = document.getElementById('contactForm');
-            var status = document.getElementById('cf-status');
-
-            if (form && !form.reportValidity()) {
-                return;
-            }
-
-            var formData = new FormData(form);
-            var name = String(formData.get('name') || '').trim();
-            var email = String(formData.get('email') || '').trim();
-            var subject = String(formData.get('subject') || '');
-            var message = String(formData.get('message') || '').trim();
-            var website = String(formData.get('website') || '');
-
-            if (!name || !email || !message) {
-                status.className = 'form-status error';
-                status.textContent = 'Please fill in your name, email, and message.';
-                return;
-            }
-            await ensureTurnstile();
-            var turnstileToken = String(formData.get('cf-turnstile-response') || '').trim();
-            if (!turnstileToken && window.turnstile && turnstileWidgetId !== null) {
-                var liveToken = window.turnstile.getResponse(turnstileWidgetId);
-                turnstileToken = typeof liveToken === 'string' ? liveToken.trim() : '';
-            }
-            if (turnstileRequired && !turnstileToken) {
-                status.className = 'form-status error';
-                status.textContent = 'Please complete the verification above before sending.';
-                return;
-            }
-            btn.disabled = true;
-            btn.textContent = 'Sending...';
-            status.className = 'form-status';
-            status.textContent = '';
-            try {
-                var res = await fetch('/api/contact', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        name: name,
-                        email: email,
-                        subject: subject,
-                        message: message,
-                        website: website,
-                        turnstileToken: turnstileToken
-                    })
-                });
-                if (res.ok) {
-                    status.className = 'form-status success';
-                    status.textContent = 'Thank you! Your message has been sent. We\'ll be in touch soon.';
-                    document.getElementById('contactForm').reset();
-                    if (window.turnstile && turnstileWidgetId !== null) {
-                        window.turnstile.reset(turnstileWidgetId);
-                    }
-                } else {
-                    var errorData = await res.json().catch(function() { return {}; });
-                    throw new Error(errorData.error || 'Server error');
-                }
-            } catch (err) {
-                status.className = 'form-status error';
-                status.textContent = err && err.message ? err.message : 'Something went wrong. Please try emailing us directly.';
-            } finally {
-                btn.disabled = false;
-                btn.textContent = 'Send Message';
-            }
-        }
-
-        document.getElementById('contactForm').addEventListener('submit', function(event) {
-            event.preventDefault();
-            sendContactForm();
-        });
-        ensureTurnstile();
-
-        (function syncContactStatusFromUrl() {
-            var status = document.getElementById('cf-status');
-            var section = document.getElementById('contact');
-            if (!status) return;
-            var params = new URLSearchParams(window.location.search);
-            var contactState = params.get('contact');
-            var message = params.get('message');
-            if (!contactState || !message) return;
-            status.className = contactState === 'success' ? 'form-status success' : 'form-status error';
-            status.textContent = message;
-            if (section) {
-                section.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            }
-            if (window.history && window.history.replaceState) {
-                var cleanUrl = window.location.pathname + '#contact';
-                window.history.replaceState({}, document.title, cleanUrl);
-            }
-        })();
-    </script>
-
-    <script>
-        // Auto-update recurring event dates to show next upcoming occurrence
-        const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-
-        function nextWeekday(targetDay) {
-            const today = new Date();
-            today.setHours(0, 0, 0, 0);
-            const diff = (targetDay - today.getDay() + 7) % 7 || 7;
-            const next = new Date(today);
-            next.setDate(today.getDate() + diff);
-            return next;
-        }
-
-        document.querySelectorAll('.event-item[data-weekday]').forEach(function(item) {
-            const day = parseInt(item.getAttribute('data-weekday'), 10);
-            const date = nextWeekday(day);
-            item.querySelector('.event-month').textContent = MONTHS[date.getMonth()];
-            item.querySelector('.event-day-num').textContent = date.getDate();
-        });
-    </script>
+    <blockquote class="psalm">"The Lord is my shepherd; I shall not want." <cite>Psalm 23:1</cite></blockquote>
+    <div class="end">
+      <p>&copy; 2026 Snow Hill Missionary Baptist Church. All rights reserved.</p>
+      <a href="#home" aria-label="Back to top"><svg class="icon" aria-hidden="true"><use href="#top"/></svg></a>
+    </div>
+  </footer>
 </body>
 </html>
